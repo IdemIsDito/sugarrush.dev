@@ -42,6 +42,11 @@ resume site — keep them in sync).
 Every push runs CI (`.github/workflows/ci.yml`). Green builds deploy to Cloudflare Pages:
 `main` → production (sugarrush.dev), other branches → preview URLs.
 
+**Workers (migration in progress):** pushes to `main` also deploy `dist` as a Worker with
+static assets (`wrangler.jsonc`), reachable on its workers.dev address only. Pages still
+serves sugarrush.dev; moving the domain is a separate step. The `CLOUDFLARE_API_TOKEN`
+needs the "Workers Scripts — Edit" permission in addition to Pages.
+
 One-time Cloudflare setup:
 
 1. `bunx wrangler login`

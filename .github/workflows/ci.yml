@@ -66,3 +66,12 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=sugarrush-dev --branch=${{ github.ref_name }}
+
+      # Runs alongside Pages on workers.dev until the domain cutover (config in wrangler.jsonc).
+      - name: Deploy to Cloudflare Workers
+        if: github.ref == 'refs/heads/main' && env.HAS_CF_SECRETS == 'true'
+        uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
