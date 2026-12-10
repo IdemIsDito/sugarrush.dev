@@ -1,11 +1,11 @@
-import { describe, test, expect } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import { existsSync } from 'node:fs';
 
 const dist = new URL('../../dist/', import.meta.url).pathname;
 if (!existsSync(dist)) throw new Error('dist/ missing — run `bun run build` before test:site');
 
-const en = await Bun.file(dist + 'index.html').text();
-const nl = await Bun.file(dist + 'nl/index.html').text();
+const en = await Bun.file(`${dist}index.html`).text();
+const nl = await Bun.file(`${dist}nl/index.html`).text();
 
 describe('landing pages', () => {
   test('NL page exists with lang="nl"', () => {
@@ -28,7 +28,9 @@ describe('landing pages', () => {
 
   test('the headline is the slogan, with its last word accented', () => {
     for (const html of [en, nl]) {
-      expect(html).toMatch(/<h1[^>]*>coding with the speed of\s*<span class="accent"[^>]*>sweet<\/span><\/h1>/);
+      expect(html).toMatch(
+        /<h1[^>]*>coding with the speed of\s*<span class="accent"[^>]*>sweet<\/span><\/h1>/,
+      );
     }
   });
 

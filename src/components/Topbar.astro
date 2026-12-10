@@ -1,7 +1,7 @@
 ---
-import Wordmark from './Wordmark.astro';
+import { altLocale, type Locale, localePath, useTranslations } from '../i18n';
 import MenuSheet from './MenuSheet.astro';
-import { useTranslations, altLocale, localePath, type Locale } from '../i18n';
+import Wordmark from './Wordmark.astro';
 
 interface Props {
   locale: Locale;

@@ -1,4 +1,4 @@
-import { test, expect, afterAll } from 'bun:test';
+import { afterAll, expect, test } from 'bun:test';
 import { chromium } from 'playwright';
 import { serveDist } from '../../scripts/serve-dist';
 
@@ -28,7 +28,7 @@ afterAll(async () => {
 test('theme override persists across reloads and beats system scheme', async () => {
   const context = await browser.newContext({ colorScheme: 'light' });
   const page = await context.newPage();
-  await page.goto(origin + '/');
+  await page.goto(`${origin}/`);
 
   // Theme lives in the sheet, never in the header bar — open it first.
   await page.click('[data-menu-open]');
@@ -49,7 +49,7 @@ test('theme override persists across reloads and beats system scheme', async () 
 test('returning to System clears the override', async () => {
   const context = await browser.newContext({ colorScheme: 'light' });
   const page = await context.newPage();
-  await page.goto(origin + '/');
+  await page.goto(`${origin}/`);
 
   await page.click('[data-menu-open]');
   await page.click('[data-theme-opt="dark"]');

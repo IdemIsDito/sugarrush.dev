@@ -1,6 +1,6 @@
-import { test, expect, afterAll } from 'bun:test';
-import { chromium } from 'playwright';
+import { afterAll, expect, test } from 'bun:test';
 import AxeBuilder from '@axe-core/playwright';
+import { chromium } from 'playwright';
 import { serveDist } from '../../scripts/serve-dist';
 
 const { server, origin } = serveDist();
@@ -40,7 +40,7 @@ function gated(violations: Violation[]) {
     .map((v) =>
       v.id === 'color-contrast'
         ? { ...v, nodes: v.nodes.filter((n) => !n.html.includes('data-logotype')) }
-        : v
+        : v,
     )
     .filter((v) => v.nodes.length > 0)
     .map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }));
@@ -69,7 +69,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`the open menu sheet has zero WCAG 2.2 AA violations (${colorScheme})`, async () => {
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
-    await page.goto(origin + '/');
+    await page.goto(`${origin}/`);
     await page.click('[data-menu-open]');
 
     const results = await new AxeBuilder({ page })

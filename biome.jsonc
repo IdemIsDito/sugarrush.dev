@@ -1,0 +1,77 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.json",
+      "**/*.jsonc",
+      "**/*.css",
+      "**/*.astro",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/.astro",
+      "!**/bun.lock",
+      "!**/brand"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  // .astro is linted but not formatted: full support lets the linter see template usage, the experimental HTML formatter re-flows templates.
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // Assertions mark values the code guarantees (Astro.site, regex matches in tests).
+        "noNonNullAssertion": "off",
+        // global.css keeps `h1 { & a {} }` before the base `a` rule on purpose.
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        // The prefers-reduced-motion reset has to beat every component rule.
+        "noImportantStyles": "off"
+      },
+      "a11y": {
+        // Theme/locale switches are role="group" divs shared with the resume site.
+        "useSemanticElements": "off"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}
