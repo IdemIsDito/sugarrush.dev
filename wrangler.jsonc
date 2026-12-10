@@ -1,0 +1,10 @@
+// Workers static assets. Deploys to workers.dev only; sugarrush.dev stays on Pages until cutover.
+// No not_found_handling: the site has no 404 page.
+{
+  "name": "sugarrush-dev",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}
