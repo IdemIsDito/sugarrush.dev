@@ -1,9 +1,16 @@
-// Workers static assets. Deploys to workers.dev only; sugarrush.dev stays on Pages until cutover.
+// Workers static assets. The Worker serves sugarrush.dev as a Custom Domain; the workers.dev
+// address stays on for checks. www.sugarrush.dev is not handled here.
 // No not_found_handling: the site has no 404 page.
 {
   "name": "sugarrush-dev",
   "compatibility_date": "2026-12-10",
   "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "sugarrush.dev",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist"
   }

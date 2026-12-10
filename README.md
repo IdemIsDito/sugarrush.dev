@@ -43,9 +43,10 @@ Every push runs CI (`.github/workflows/ci.yml`). Green builds deploy to Cloudfla
 `main` → production (sugarrush.dev), other branches → preview URLs.
 
 **Workers (migration in progress):** pushes to `main` also deploy `dist` as a Worker with
-static assets (`wrangler.jsonc`), reachable on its workers.dev address only. Pages still
-serves sugarrush.dev; moving the domain is a separate step. The `CLOUDFLARE_API_TOKEN`
-needs the "Workers Scripts — Edit" permission in addition to Pages.
+static assets (`wrangler.jsonc`). The Worker serves sugarrush.dev as a Custom Domain and
+stays reachable on its workers.dev address. The Pages project is still deployed until it is
+removed. The `CLOUDFLARE_API_TOKEN` needs "Workers Scripts — Edit" on the account and
+"Workers Routes — Edit" on the zone, in addition to Pages.
 
 One-time Cloudflare setup:
 
