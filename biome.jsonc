@@ -11,6 +11,7 @@
       "**/*.js",
       "**/*.mjs",
       "**/*.json",
+      "**/*.jsonc",
       "**/*.css",
       "**/*.astro",
       "!**/dist",
@@ -29,7 +30,8 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "semicolons": "always"
+      "semicolons": "always",
+      "trailingCommas": "all"
     }
   },
   "css": {
@@ -37,6 +39,7 @@
       "quoteStyle": "single"
     }
   },
+  // .astro is linted but not formatted: full support lets the linter see template usage, the experimental HTML formatter re-flows templates.
   "html": {
     "experimentalFullSupportEnabled": true,
     "formatter": {
@@ -48,13 +51,17 @@
     "rules": {
       "preset": "recommended",
       "style": {
+        // Assertions mark values the code guarantees (Astro.site, regex matches in tests).
         "noNonNullAssertion": "off",
+        // global.css keeps `h1 { & a {} }` before the base `a` rule on purpose.
         "noDescendingSpecificity": "off"
       },
       "complexity": {
+        // The prefers-reduced-motion reset has to beat every component rule.
         "noImportantStyles": "off"
       },
       "a11y": {
+        // Theme/locale switches are role="group" divs shared with the resume site.
         "useSemanticElements": "off"
       }
     }
