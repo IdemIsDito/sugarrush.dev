@@ -69,7 +69,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`the open menu sheet has zero WCAG 2.2 AA violations (${colorScheme})`, async () => {
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
-    await page.goto(origin + '/');
+    await page.goto(`${origin}/`);
     await page.click('[data-menu-open]');
 
     const results = await new AxeBuilder({ page })
