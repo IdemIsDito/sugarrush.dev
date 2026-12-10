@@ -1,6 +1,6 @@
-import { test, expect, afterAll } from 'bun:test';
-import { chromium } from 'playwright';
+import { afterAll, expect, test } from 'bun:test';
 import AxeBuilder from '@axe-core/playwright';
+import { chromium } from 'playwright';
 import { serveDist } from '../../scripts/serve-dist';
 
 const { server, origin } = serveDist();
@@ -40,7 +40,7 @@ function gated(violations: Violation[]) {
     .map((v) =>
       v.id === 'color-contrast'
         ? { ...v, nodes: v.nodes.filter((n) => !n.html.includes('data-logotype')) }
-        : v
+        : v,
     )
     .filter((v) => v.nodes.length > 0)
     .map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }));

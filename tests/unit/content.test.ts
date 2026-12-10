@@ -1,6 +1,6 @@
-import { describe, test, expect } from 'bun:test';
-import { landingSchema } from '../../src/content/schema';
+import { describe, expect, test } from 'bun:test';
 import { getLanding } from '../../src/content';
+import { landingSchema } from '../../src/content/schema';
 
 describe('landing content', () => {
   test('both locale files satisfy the schema', () => {
@@ -19,7 +19,7 @@ describe('landing content', () => {
       landingSchema.safeParse({
         ...valid,
         resume: { ...valid.resume, href: 'not-a-url' },
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -39,11 +39,12 @@ describe('landing content', () => {
   test('the schema rejects a placeholder registration', () => {
     const valid = getLanding('en');
     expect(
-      landingSchema.safeParse({ ...valid, footer: { ...valid.footer, kvk: 'KvK 0000000' } }).success
+      landingSchema.safeParse({ ...valid, footer: { ...valid.footer, kvk: 'KvK 0000000' } })
+        .success,
     ).toBe(false);
     expect(
       landingSchema.safeParse({ ...valid, footer: { ...valid.footer, btw: 'BTW 866320520B01' } })
-        .success
+        .success,
     ).toBe(false);
   });
 

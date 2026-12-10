@@ -1,6 +1,6 @@
 import en from './landing.en.json';
 import nl from './landing.nl.json';
-import { landingSchema, type Landing } from './schema';
+import { type Landing, landingSchema } from './schema';
 
 const raw = { en, nl } as const;
 
