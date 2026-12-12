@@ -50,11 +50,12 @@ describe('generated assets', () => {
     expect(en).toContain('rel="manifest"');
   });
 
-  test('sitemap excludes the og source routes', async () => {
+  test('sitemap excludes the og source routes and the 404 page', async () => {
     const sitemapIndex = await Bun.file(`${dist}sitemap-index.xml`).text();
     const match = sitemapIndex.match(/<loc>([^<]+)<\/loc>/);
     const sitemapFile = match![1]!.replace('https://sugarrush.dev/', '');
     const sitemap = await Bun.file(dist + sitemapFile).text();
     expect(sitemap).not.toContain('/og/');
+    expect(sitemap).not.toContain('/404');
   });
 });

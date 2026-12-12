@@ -50,6 +50,7 @@ const alternate = new URL(localePath(altLocale(locale)), site);
         document.documentElement.dataset.theme = stored;
       }
     </script>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>

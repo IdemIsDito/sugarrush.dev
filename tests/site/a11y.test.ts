@@ -46,7 +46,7 @@ function gated(violations: Violation[]) {
     .map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }));
 }
 
-for (const path of ['/', '/nl/'] as const) {
+for (const path of ['/', '/nl/', '/404.html'] as const) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} (${colorScheme}) has zero WCAG 2.2 AA violations`, async () => {
       const context = await browser.newContext({ colorScheme });
@@ -81,7 +81,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const path of ['/', '/nl/'] as const) {
+for (const path of ['/', '/nl/', '/404.html'] as const) {
   test(`links resolve to real targets (${path})`, async () => {
     const page = await browser.newPage();
     await page.goto(origin + path);

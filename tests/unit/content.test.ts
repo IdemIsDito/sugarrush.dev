@@ -48,6 +48,18 @@ describe('landing content', () => {
     ).toBe(false);
   });
 
+  test('404 copy is present in both locales', () => {
+    expect(getLanding('en').notFound.homeLabel).toBe('Go to the homepage');
+    expect(getLanding('nl').notFound.homeLabel).toBe('Naar de homepage');
+  });
+
+  test('the schema rejects empty 404 copy', () => {
+    const valid = getLanding('en');
+    expect(
+      landingSchema.safeParse({ ...valid, notFound: { ...valid.notFound, heading: '' } }).success,
+    ).toBe(false);
+  });
+
   test('resume link is locale-matched', () => {
     expect(getLanding('en').resume.href).toBe('https://jeroenwever.com/');
     expect(getLanding('nl').resume.href).toBe('https://jeroenwever.com/nl/');

@@ -15,5 +15,11 @@
     "kvk": "KvK 93231474",
     "btw": "BTW NL866320520B01",
     "country": "Nederland"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden · Sugar Rush Development",
+    "heading": "Deze pagina bestaat niet.",
+    "body": "Controleer het adres op een typfout, of begin opnieuw op de homepage.",
+    "homeLabel": "Naar de homepage"
   }
 }
