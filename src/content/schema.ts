@@ -21,6 +21,13 @@ export const landingSchema = z.object({
     btw: z.string().regex(/^BTW NL\d{9}B\d{2}$/),
     country: z.string().min(1),
   }),
+  /* The 404 page. One dist/404.html serves both locales, so it renders both. */
+  notFound: z.object({
+    title: z.string().min(1),
+    heading: z.string().min(1),
+    body: z.string().min(1),
+    homeLabel: z.string().min(1),
+  }),
 });
 
 export type Landing = z.infer<typeof landingSchema>;

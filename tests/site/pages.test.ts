@@ -78,3 +78,31 @@ describe('landing pages', () => {
     }
   });
 });
+
+describe('404 page', () => {
+  const file = Bun.file(`${dist}404.html`);
+
+  test('dist/404.html exists (the Worker serves it for unknown paths)', async () => {
+    expect(await file.exists()).toBe(true);
+  });
+
+  test('is noindex', async () => {
+    expect(await file.text()).toContain('<meta name="robots" content="noindex">');
+  });
+
+  test('links home in both languages, with the Dutch part marked lang="nl"', async () => {
+    const html = await file.text();
+    expect(html).toMatch(/<a href="\/"[^>]*>Go to the homepage/);
+    expect(html).toMatch(
+      /<div class="nl"[^>]*lang="nl"[\s\S]*<a href="\/nl\/"[^>]*>\s*Naar de homepage/,
+    );
+  });
+
+  test('single h1, the shared main landmark, menu and footer', async () => {
+    const html = await file.text();
+    expect((html.match(/<h1/g) ?? []).length).toBe(1);
+    expect(html).toMatch(/<main id="main" class="shell"/);
+    expect(html).toContain('id="menu-sheet"');
+    expect(html).toContain('Sugar Rush Development B.V.');
+  });
+});

@@ -25,26 +25,28 @@ afterAll(async () => {
   server.stop(true);
 }, 30_000);
 
-test('theme override persists across reloads and beats system scheme', async () => {
-  const context = await browser.newContext({ colorScheme: 'light' });
-  const page = await context.newPage();
-  await page.goto(`${origin}/`);
+for (const path of ['/', '/404.html'] as const) {
+  test(`theme override persists across reloads and beats system scheme (${path})`, async () => {
+    const context = await browser.newContext({ colorScheme: 'light' });
+    const page = await context.newPage();
+    await page.goto(origin + path);
 
-  // Theme lives in the sheet, never in the header bar — open it first.
-  await page.click('[data-menu-open]');
-  await page.click('[data-theme-opt="dark"]');
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+    // Theme lives in the sheet, never in the header bar — open it first.
+    await page.click('[data-menu-open]');
+    await page.click('[data-theme-opt="dark"]');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
 
-  // Reload: the pre-paint inline script must reapply the stored override.
-  await page.reload();
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+    // Reload: the pre-paint inline script must reapply the stored override.
+    await page.reload();
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
 
-  // And the sheet must reopen showing dark as the checked pill.
-  await page.click('[data-menu-open]');
-  expect(await page.isChecked('#theme-dark')).toBe(true);
+    // And the sheet must reopen showing dark as the checked pill.
+    await page.click('[data-menu-open]');
+    expect(await page.isChecked('#theme-dark')).toBe(true);
 
-  await context.close();
-});
+    await context.close();
+  });
+}
 
 test('returning to System clears the override', async () => {
   const context = await browser.newContext({ colorScheme: 'light' });

@@ -18,7 +18,7 @@ function visibleText(html: string): string {
     .replace(/&#8212;|&mdash;/g, '—');
 }
 
-const pages = ['index.html', 'nl/index.html'] as const;
+const pages = ['index.html', 'nl/index.html', '404.html'] as const;
 
 describe('prose', () => {
   for (const page of pages) {

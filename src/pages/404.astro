@@ -1,0 +1,93 @@
+---
+/*
+ * One dist/404.html answers every unknown path in both languages (the Worker
+ * cannot tell which locale was meant), so the page is English with the Dutch
+ * line and home link marked up in lang="nl" beneath it.
+ */
+import Footer from '../components/Footer.astro';
+import Topbar from '../components/Topbar.astro';
+import { getLanding } from '../content';
+import { localePath } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+const c = getLanding('en');
+const en = c.notFound;
+const nl = getLanding('nl').notFound;
+---
+
+<Base locale="en" title={en.title} description={en.body}>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="page">
+    <Topbar
+      locale="en"
+      wordmark={c.wordmark}
+      resumeHref={c.resume.href}
+      resumeLabel={c.resume.label}
+    />
+
+    <main id="main" class="shell">
+      <p class="kicker kicker-brand">404</p>
+      <h1>{en.heading}</h1>
+      <p class="intro">{en.body}</p>
+      <p>
+        <a href={localePath('en')}>{en.homeLabel} <span aria-hidden="true">→</span></a>
+      </p>
+      <div class="nl" lang="nl">
+        <p class="intro">{nl.heading} {nl.body}</p>
+        <p>
+          <a href={localePath('nl')} hreflang="nl">
+            {nl.homeLabel} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </main>
+
+    <Footer locale="en" />
+  </div>
+</Base>
+
+<style>
+  /* Same one-screen frame as the statement page: header, centred content, footer. */
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--page-pad);
+  }
+
+  h1 {
+    max-width: 15ch;
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.94;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .intro {
+    max-width: 50ch;
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+  }
+
+  .nl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+  }
+</style>
